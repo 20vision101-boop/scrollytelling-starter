@@ -1,11 +1,14 @@
 /* Chapter nav — tracks which Part is in view */
 export function initChapterNav() {
-  const chapterSectionIds = ["part-1", "part-2", "part-3", "part-4", "part-5"];
-  const chapterSections = chapterSectionIds
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
   const chapterCurrent = document.getElementById("chapter-current");
   const chapterDots = document.querySelectorAll(".chapter-dot");
+  if (!chapterCurrent || !chapterDots.length) return;
+
+  /* The dots are the source of truth for how many chapters a page has, so the
+     same nav works on both the nutrition and the training essay. */
+  const chapterSections = Array.from(chapterDots)
+    .map((dot) => document.getElementById(dot.dataset.target))
+    .filter(Boolean);
 
   const chapterObserver = new IntersectionObserver(
     (entries) => {

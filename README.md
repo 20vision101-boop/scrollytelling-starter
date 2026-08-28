@@ -6,6 +6,15 @@ Plain HTML/CSS/JS, no build step, no framework required.
 
 ## What's in here
 
+Two scroll-driven essays that share a stylesheet and a couple of modules:
+
+| Page | Subject |
+| --- | --- |
+| `index.html` — *The Shape of a Spike* | Glucose variability, food pairing, turning bloodwork into a plan |
+| `exercise.html` — *The Shape of a Session* | Training: intensity zones, four schools, a 32-movement exercise library, weekly templates |
+
+### The nutrition page
+
 - `index.html` — page structure: hero + 5 content sections + footer
 - `style.css` — dark theme, fade/slide-in-on-scroll styling
 - `js/` — ES modules, one per technique being practiced here. `js/main.js`
@@ -27,9 +36,35 @@ Plain HTML/CSS/JS, no build step, no framework required.
   `hero/atom.js`, and `hero/earth.js` (the procedural planet and its
   storms), over shared `hero/noise.js` and `hero/palette.js`.
 
+### The training page
+
+- `exercise.html` — hero + 6 content sections + footer
+- `exercise.css` — the components the nutrition page doesn't have
+  (school cards, exercise cards, the week grid, the percentage table)
+- `js/exercise/` — its modules. `js/exercise/main.js` is the entry point and
+  reuses `reveal.js`, `chapter-nav.js` and `hero/` from the page above:
+
+  | Module | What it does |
+  | --- | --- |
+  | `exercise-data.js` | The content layer: `CATEGORIES`, `SCHOOLS`, and the 32-entry `EXERCISES` array (description, numbered instructions, cues, prescription, school tags) |
+  | `zones-chart.js` | A hand-drawn SVG chart of the five %HRmax training zones |
+  | `uptake-diagram.js` | An SVG diagram of the two routes to GLUT4 translocation — insulin, and muscle contraction |
+  | `schools.js` | Part Three's four tradition cards; clicking one filters the library |
+  | `library.js` | The filterable, expandable exercise library (by pattern, by school, bodyweight-only) |
+  | `week-plan.js` | Four weekly templates — hybrid, novice barbell LP, Simple & Sinister, box conditioning — with a clickable day detail |
+  | `training-log.js` | An Epley 1RM estimate, the %-based working weights, and per-template session ticks, all in `localStorage` |
+
+  The four schools it draws on are Mark Rippetoe's Starting Strength,
+  Pavel Tsatsouline's hardstyle kettlebell work, CrossFit/BoxLife-style
+  conditioning, and fascia-oriented elastic training. Every exercise is
+  tagged with the schools that actually program it, which is what the
+  Part Three cards and the Part Five templates both read.
+
 All the sample numbers are **placeholders** — swap `glucoseSeries` in
-`js/glucose-chart.js` and `foodData` in `js/food-bars.js` for data you've
-actually sourced.
+`js/glucose-chart.js`, `foodData` in `js/food-bars.js`, and the
+prescriptions in `js/exercise/exercise-data.js` for data you've actually
+sourced. The training content is general technique guidance, not
+personalized programming.
 
 ## Run it locally
 
@@ -60,6 +95,8 @@ gh repo create my-scrollytelling-project --public --source=. --push
 ## Ideas for extending it
 
 - Swap the placeholder dataset for something you actually researched
+- Add a fifth school to `SCHOOLS` (powerlifting, gymnastics, running) and
+  tag existing movements into it — the filters pick it up with no other change
 - Add a second chart type (bar race, scatter, map) as you learn more
 - Replace `IntersectionObserver` reveals with a scroll-linked animation
   library (Framer Motion, GSAP ScrollTrigger) once you're comfortable
