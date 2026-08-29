@@ -336,7 +336,8 @@ a {
 .rules-list strong { color: var(--text); }
 
 /* --- Part Six: the log ---------------------------------------------- */
-.panel-heading { margin-top: 2rem; }
+/* .you-panel h3 sets a margin shorthand, so this needs the same specificity. */
+.you-panel .panel-heading { margin-top: 2.25rem; }
 
 .percent-table { margin-top: 1.25rem; overflow-x: auto; }
 
